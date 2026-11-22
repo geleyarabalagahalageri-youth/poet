@@ -2,90 +2,164 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12392F">
 <title>Public Diary</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Serif+Kannada:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
-:root{ --bg:#f3e4bf; --app:#faf6ed; --card:#f0ebe1; --text:#4b463f; --accent:#c9b37e; }
-body{ margin:0; background:var(--bg); font-family:'Inter',sans-serif; }
+:root{
+  --forest:#12392F; --moss:#1F5A47; --turmeric:#E8A317; --paper:#F1F4EC; --card:#FFFFFF;
+  --ink:#17251E; --muted:#5B6E63; --kumkum:#B3261E; --line:#DCE4D8;
+  --serif:'Noto Serif Kannada','Playfair Display',Georgia,serif;
+  --sans:'Noto Sans Kannada','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0B241D;color:var(--ink);font-family:var(--sans);line-height:1.7}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
 
-.app{ max-width:420px; margin:auto; min-height:100vh; background:var(--app); border-radius:28px; overflow:hidden; }
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--paper);position:relative;overflow:hidden}
+@media(min-width:520px){
+  body{padding:24px 0}
+  .app{min-height:calc(100vh - 48px);border-radius:32px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+}
 
-header{ padding:25px; text-align:center; font-family:'Playfair Display'; font-size:24px; cursor:pointer; }
+/* Hero */
+.hero{position:relative;background:var(--forest);color:#F6F2E3;padding:calc(env(safe-area-inset-top,0px) + 42px) 22px 74px;border-radius:0 0 40px 40px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dots{position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(circle,rgba(232,163,23,.6) 1.6px,transparent 2.3px);background-size:24px 24px;-webkit-mask-image:linear-gradient(115deg,transparent 30%,#000);mask-image:linear-gradient(115deg,transparent 30%,#000);animation:fade 1.6s ease-out both}
+.hero-row{position:relative;display:flex;align-items:center;gap:14px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-logo{flex:none;width:clamp(64px,18vw,84px);height:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.hero-text{min-width:0}
+.brand{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,7.8vw,36px);line-height:1.35}
+.sub{margin:2px 0 0;font-size:15px;color:#BFD0C4}
 
-.card{ background:var(--card); margin:14px; padding:18px; border-radius:20px; cursor:pointer; }
-.meta{ font-size:12px; opacity:.6; display:flex; justify-content:space-between; margin-top:10px; }
-.actions{ display:flex; justify-content:space-between; margin-top:10px; }
+/* Search */
+.searchwrap{position:relative;margin:-28px 20px 6px;z-index:2}
+.searchwrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+#searchInput{width:100%;border:0;border-radius:16px;padding:15px 16px 15px 46px;font:inherit;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 10px 28px rgba(18,57,47,.18)}
+#searchInput:focus{outline:none;box-shadow:0 0 0 3px rgba(232,163,23,.6),0 10px 28px rgba(18,57,47,.18)}
 
-.add{ position:fixed; bottom:30px; right:20px; width:56px; height:56px; border-radius:50%; background:var(--accent); color:white; font-size:32px; display:none; align-items:center; justify-content:center; cursor:pointer; }
+/* Entry list */
+#list{padding:14px 20px 120px;display:grid;gap:14px}
+.card{background:var(--card);border-radius:18px;border-left:5px solid var(--turmeric);padding:20px 20px 14px;cursor:pointer;box-shadow:0 6px 20px rgba(18,57,47,.08);transition:transform .18s}
+.card:active{transform:scale(.985)}
+.card h2{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.55}
+.excerpt{margin:0;font-size:15px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.by{display:flex;align-items:center;gap:10px;min-width:0}
+.by>span:last-child{min-width:0}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:#FBEBC3;color:var(--forest);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px}
+.by b{display:block;font-weight:600;font-size:14px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.by time{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.acts{display:flex;align-items:center;gap:4px;flex:none}
+.like,.del{border:0;cursor:pointer;border-radius:999px}
+.like{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#EEF2EA;color:var(--ink);font-size:14px;font-weight:500}
+.like svg{width:17px;height:17px;fill:none;stroke:var(--kumkum);stroke-width:2;stroke-linejoin:round}
+.like.on{background:#FBE3E1;color:var(--kumkum)}
+.like.on svg{fill:var(--kumkum)}
+.del{padding:8px 12px;background:none;color:var(--kumkum);font-size:13px;font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:56px 12px}
 
-.modal{ position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; }
-.box{ background:white; width:95%; padding:20px; border-radius:20px; }
+/* Reader */
+#reader{display:none;padding:22px 24px 90px}
+.back{display:inline-flex;align-items:center;gap:8px;border:0;background:#E3EADF;color:var(--forest);font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;margin-bottom:26px}
+#readTitle{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.55;margin:0 0 16px;overflow-wrap:anywhere}
+.rule{width:48px;height:4px;border-radius:4px;background:var(--turmeric);margin:20px 0 26px}
+#readContent{font-family:var(--serif);font-size:19px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
 
-input, textarea{ width:95%; margin-bottom:10px; padding:10px; border-radius:10px; border:1px solid #ccc; }
-button{ width:95%; padding:12px; background:var(--accent); border:none; color:white; border-radius:10px; cursor:pointer; }
+/* Admin button */
+.add{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));right:max(20px,calc(50% - 220px));width:60px;height:60px;border-radius:50%;background:var(--turmeric);color:var(--forest);border:0;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 28px rgba(232,163,23,.45);z-index:10}
+.add svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+
+/* Editor sheet */
+.modal{position:fixed;inset:0;background:rgba(8,26,20,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.box{width:100%;max-width:480px;background:#fff;border-radius:26px 26px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px));animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
+.box h3{margin:0 0 16px;font-family:var(--serif);font-size:22px}
+.box input,.box textarea{display:block;width:100%;margin-bottom:12px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#FAFBF8;color:var(--ink)}
+.box textarea{min-height:170px;resize:vertical;line-height:1.8}
+.box input:focus,.box textarea:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px rgba(31,90,71,.18)}
+.row{display:flex;gap:10px;margin-top:4px}
+.btn{flex:1;padding:14px;border:0;border-radius:999px;font-weight:600;font-size:16px;cursor:pointer}
+.btn.pri{background:var(--forest);color:#fff;flex:2}
+.btn.sec{background:#E9EEE5;color:var(--forest)}
+.btn:disabled{opacity:.6;cursor:default}
+
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--forest);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* State classes (kept last so they win ties) */
+.is-admin .add{display:flex}
+.reading #reader{display:block}
+.reading #list,.reading .searchwrap,.reading .sub,.reading .add{display:none}
+.reading .hero{padding:calc(env(safe-area-inset-top,0px) + 18px) 22px 22px;border-radius:0 0 28px 28px}
+.reading .hero-logo{width:44px}
+.reading .brand{font-size:22px}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes sheet{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-<header ondblclick="adminLogin()"><b>ಊರ್ಮನಿಯರ್ ಹಾಡ್</b></header>
+  <header class="hero" ondblclick="adminLogin()">
+    <div class="dots"></div>
+    <div class="hero-row">
+     <img src="https://lh3.googleusercontent.com/d/1om1yhpwyVIu0JgxlY_u2LQNjJ0CFyc5H" alt="ಗೆಳೆಯರ ಬಳಗ ಹಳಗೇರಿ Logo" class="hero-logo">
+        <div class="hero-text">
+        <h1 class="brand" lang="kn">ಊರ್ಮನಿಯರ್ ಹಾಡ್</h1>
+        <p class="sub">Public Diary</p>
+      </div>
+    </div>
+  </header>
 
-<input 
-  type="text" 
-  id="searchInput" 
-  placeholder="🔍 ಹುಡುಕಿ..." 
-  onkeyup="searchPosts()"
-  style="width:85%; margin:10px 5%; padding:10px; border-radius:12px; border:1px solid #ccc;">
-
-
-<div id="list"></div>
-
-<!-- ✅ MOVE HERE -->
-<div id="reader" style="display:none; padding:20px;">
-
-  <div onclick="closeReader()" style="cursor:pointer; margin-bottom:15px; opacity:0.6;">
-    ← Back
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="searchInput" placeholder="ಹುಡುಕಿ..." aria-label="Search entries" oninput="render()">
   </div>
 
-  <h2 id="readTitle" style="font-family:'Playfair Display'; margin-bottom:10px;"></h2>
+  <main>
+    <div id="list"><div class="empty">Loading entries…</div></div>
 
-  <div id="readMeta" style="font-size:12px; opacity:0.6; margin-bottom:20px;"></div>
+    <section id="reader">
+      <button class="back" onclick="closeReader()">← Back</button>
+      <h2 id="readTitle"></h2>
+      <div class="by">
+        <span class="av" id="readAv"></span>
+        <span><b id="readAuthor"></b><time id="readDate"></time></span>
+      </div>
+      <div class="rule"></div>
+      <div id="readContent"></div>
+    </section>
+  </main>
 
-  <div id="readContent" style="line-height:1.8; font-size:18px; white-space:pre-wrap;"></div>
+  <button class="add" id="addBtn" onclick="openEditor()" aria-label="New entry">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
 
-</div>
-
-<div class="add" id="addBtn" onclick="openEditor()">＋</div>
-
-<div class="modal" id="editor">
-  <div class="box">
-    <h3>New Entry</h3>
-    <input id="title" placeholder="Title">
-    <textarea id="content" placeholder="Write..."></textarea>
-    <input id="author" placeholder="Your Name">
-    <button onclick="savePoem()">Publish Entry</button>
+  <div class="modal" id="editor" onclick="if(event.target===this)closeEditor()">
+    <div class="box">
+      <h3>New Entry</h3>
+      <input id="title" placeholder="Title">
+      <textarea id="content" placeholder="Write..."></textarea>
+      <input id="author" placeholder="Your Name">
+      <div class="row">
+        <button class="btn sec" onclick="closeEditor()">Cancel</button>
+        <button class="btn pri" id="publishBtn" onclick="savePoem()">Publish Entry</button>
+      </div>
+    </div>
   </div>
-</div>
 
-</div>
-
-<div id="reader" style="display:none; padding:20px;">
-
-  <div onclick="closeReader()" style="cursor:pointer; margin-bottom:15px; opacity:0.6;">
-    ← Back
-  </div>
-
-  <h2 id="readTitle" style="font-family:'Playfair Display'; margin-bottom:10px;"></h2>
-
-  <div id="readMeta" style="font-size:12px; opacity:0.6; margin-bottom:20px;"></div>
-
-  <div id="readContent" style="line-height:1.8; font-size:18px; white-space:pre-wrap;"></div>
-
+  <div class="toast" id="toast" role="status"></div>
 </div>
 
 <!-- Firebase -->
@@ -103,185 +177,183 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = d => new Date(d).toLocaleDateString("kn-IN", {day:"numeric", month:"short", year:"numeric"});
+const initial = n => Array.from((n || "A").trim())[0] || "A";
+
 let IS_OWNER = false;
 const PASSWORD = "3944";
+let poemsArray = [];
+
+let toastTimer;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function getLiked(){
+  try { return JSON.parse(localStorage.getItem("likedPosts") || "[]"); }
+  catch(e){ return []; }
+}
 
 function adminLogin(){
-  let pass = prompt("Enter Admin Password");
+  const pass = prompt("Enter Admin Password");
+  if(pass === null) return;
   if(pass === PASSWORD){
     IS_OWNER = true;
-    document.getElementById("addBtn").style.display="flex";
-    alert("Admin Mode Enabled");
+    document.body.classList.add("is-admin");
+    toast("Admin mode enabled");
     render();
+  } else {
+    toast("Wrong password");
   }
 }
 
-let poemsArray = [];
-
 // FETCH DATA
-db.ref("poems").on("value", snap=>{
+db.ref("poems").on("value", snap => {
   const data = snap.val();
-
-  if(!data){
-    document.getElementById("list").innerHTML = "<p style='text-align:center'>No entries</p>";
-    return;
-  }
-
-  poemsArray = Object.entries(data).map(([id,val])=>({id,...val}));
-  poemsArray.sort((a,b)=>b.date-a.date);
-
+  poemsArray = data ? Object.entries(data).map(([id, val]) => ({id, ...val})) : [];
+  poemsArray.sort((a, b) => (b.date || 0) - (a.date || 0));
   render();
+}, err => {
+  console.error(err);
+  $("list").innerHTML = '<div class="empty">Couldn’t load entries. Check your connection and refresh.</div>';
 });
 
 // RENDER
-function render(data = poemsArray){
-  const list = document.getElementById("list");
+function render(){
+  const q = $("searchInput").value.trim().toLowerCase();
+  const data = q
+    ? poemsArray.filter(p => [p.title, p.text, p.author].some(v => v && v.toLowerCase().includes(q)))
+    : poemsArray;
 
-  if(data.length === 0){
-    list.innerHTML = "<p style='text-align:center; margin-top:30px;'>No results found</p>";
+  const list = $("list");
+  if(!data.length){
+    list.innerHTML = '<div class="empty">' + (q ? "No entries match your search. Try another word or an author’s name." : "No entries yet. New posts will appear here.") + "</div>";
     return;
   }
 
-  list.innerHTML = data.map(p=>`
-    <div class="card" onclick="openFull('${p.id}')">
-      <p>${(p.text || "").substring(0,100)}...</p>
-
-      <div class="meta">
-        <span>${p.author}</span>
-        <span>${new Date(p.date).toLocaleDateString()}</span>
-      </div>
-
-      <div class="actions">
-        <span onclick="like('${p.id}', ${p.likes||0}); event.stopPropagation();">
-          ❤️ ${p.likes || 0}
-        </span>
-        ${IS_OWNER ? `<span onclick="deletePoem('${p.id}'); event.stopPropagation();">🗑️</span>` : ""}
-      </div>
-    </div>
-  `).join("");
+  const liked = getLiked();
+  list.innerHTML = data.map(p => {
+    const text = (p.text || "").trim();
+    const excerpt = text.length > 160 ? text.substring(0, 160) + "…" : text;
+    const author = p.author || "Anonymous";
+    return `
+    <article class="card" data-id="${esc(p.id)}" tabindex="0">
+      <h2>${esc(p.title || "Untitled")}</h2>
+      <p class="excerpt">${esc(excerpt)}</p>
+      <footer>
+        <div class="by">
+          <span class="av">${esc(initial(author))}</span>
+          <span><b>${esc(author)}</b><time>${fmtDate(p.date)}</time></span>
+        </div>
+        <div class="acts">
+          <button class="like ${liked.includes(p.id) ? "on" : ""}" aria-label="Like">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.1C1.1 8.4 3 5 6.3 5c2 0 3.6 1.1 5.7 3.3C14.1 6.1 15.7 5 17.7 5 21 5 22.9 8.4 21.5 11.9 19.5 16.4 12 21 12 21z"/></svg>
+            ${p.likes || 0}
+          </button>
+          ${IS_OWNER ? '<button class="del">Delete</button>' : ""}
+        </div>
+      </footer>
+    </article>`;
+  }).join("");
 }
+
+$("list").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if(!card) return;
+  const id = card.dataset.id;
+  if(e.target.closest(".like")) return like(id);
+  if(e.target.closest(".del")) return deletePoem(id);
+  openFull(id);
+});
+$("list").addEventListener("keydown", e => {
+  if(e.key === "Enter" && e.target.classList.contains("card")) openFull(e.target.dataset.id);
+});
 
 // SAVE ENTRY
 function savePoem(){
-  const t = title.value;
-  const c = content.value;
-  const a = author.value || "Anonymous";
+  const t = $("title").value.trim();
+  const c = $("content").value;
+  const a = $("author").value.trim() || "Anonymous";
 
   if(!c.trim()){
-    alert("Write something!");
+    toast("Write something before publishing");
     return;
   }
 
-  db.ref("poems").push({
-    title:t,
-    text:c,
-    author:a,
-    date:Date.now(),
-    likes:0
-  })
-  .then(()=>{
-    alert("Published!");
+  const btn = $("publishBtn");
+  btn.disabled = true;
+
+  db.ref("poems").push({ title:t, text:c, author:a, date:Date.now(), likes:0 })
+  .then(() => {
+    toast("Entry published");
     closeEditor();
-    title.value=""; content.value=""; author.value="";
+    $("title").value = ""; $("content").value = ""; $("author").value = "";
   })
-  .catch(err=>{
-    alert("Error: "+err.message);
-  });
-}
-
-function searchPosts(){
-  const query = document.getElementById("searchInput").value.toLowerCase();
-
-  const filtered = poemsArray.filter(p => {
-    return (
-      (p.title && p.title.toLowerCase().includes(query)) ||
-      (p.text && p.text.toLowerCase().includes(query)) ||
-      (p.author && p.author.toLowerCase().includes(query))
-    );
-  });
-
-  render(filtered);
+  .catch(err => toast("Couldn’t publish: " + err.message))
+  .finally(() => { btn.disabled = false; });
 }
 
 // DELETE
 function deletePoem(id){
-  event.stopPropagation(); // VERY IMPORTANT (prevents card click)
-
   if(!confirm("Delete this entry permanently?")) return;
 
   db.ref("poems/" + id).remove()
-  .then(() => {
-      alert("✅ Deleted successfully");
-
-      // remove instantly from UI (no wait for Firebase)
-      poemsArray = poemsArray.filter(p => p.id !== id);
-      render();
-  })
-  .catch((err) => {
-      console.error(err);
-      alert("❌ Delete failed: " + err.message);
+  .then(() => toast("Entry deleted"))
+  .catch(err => {
+    console.error(err);
+    toast("Couldn’t delete: " + err.message);
   });
 }
 
-// LIKE (with local protection)
-function like(id, current){
-  event.stopPropagation();
-
-  let liked = JSON.parse(localStorage.getItem("likedPosts") || "[]");
-
-  // 🚫 Already liked
+// LIKE (one per device, saved locally)
+function like(id){
+  const liked = getLiked();
   if(liked.includes(id)){
-    alert("You already liked this ❤️");
+    toast("You’ve already liked this");
     return;
   }
 
-  // ✅ Update Firebase
-  db.ref("poems/" + id).update({
-    likes: (current || 0) + 1
-  })
+  db.ref("poems/" + id + "/likes").transaction(v => (v || 0) + 1)
   .then(() => {
-      // Save locally
-      liked.push(id);
-      localStorage.setItem("likedPosts", JSON.stringify(liked));
-
-      // Update UI instantly
-      const post = poemsArray.find(p => p.id === id);
-      if(post){
-        post.likes = (post.likes || 0) + 1;
-      }
-
-      render();
+    liked.push(id);
+    try { localStorage.setItem("likedPosts", JSON.stringify(liked)); } catch(e){}
+    render();
   })
   .catch(err => {
-      console.error(err);
-      alert("Error liking post");
+    console.error(err);
+    toast("Couldn’t like this entry. Try again.");
   });
 }
 
 // UI
-function openEditor(){ editor.style.display="flex"; }
-function closeEditor(){ editor.style.display="none"; }
+function openEditor(){ $("editor").classList.add("open"); }
+function closeEditor(){ $("editor").classList.remove("open"); }
 
 function closeReader(){
-  document.getElementById("reader").style.display = "none";
-  document.getElementById("list").style.display = "block";
+  document.body.classList.remove("reading");
+  window.scrollTo(0, 0);
 }
 
 // FULL VIEW
 function openFull(id){
-  const p = poemsArray.find(x=>x.id===id);
+  const p = poemsArray.find(x => x.id === id);
   if(!p) return;
 
-  document.getElementById("list").style.display = "none";
-  document.getElementById("reader").style.display = "block";
+  const author = p.author || "Anonymous";
+  $("readTitle").textContent = p.title || "Untitled";
+  $("readAv").textContent = initial(author);
+  $("readAuthor").textContent = author;
+  $("readDate").textContent = fmtDate(p.date);
+  $("readContent").textContent = p.text || "";
 
-  document.getElementById("readTitle").innerText = p.title || "Untitled";
-  document.getElementById("readMeta").innerText =
-    "By " + p.author + " • " + new Date(p.date).toLocaleDateString();
-
-  document.getElementById("readContent").innerText = p.text;
-
-  window.scrollTo(0,0);
+  document.body.classList.add("reading");
+  window.scrollTo(0, 0);
 }
 </script>
 
